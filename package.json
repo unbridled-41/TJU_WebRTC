@@ -1,0 +1,37 @@
+{
+  "name": "webrtc-qoe-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "e2e:local": "node scripts/e2e-local-webrtc.mjs",
+    "e2e:livekit": "node scripts/e2e-livekit.mjs",
+    "experiment:clumsy": "node scripts/run-clumsy-experiments.mjs",
+    "ai:replay": "node scripts/replay-ai-controller.mjs",
+    "perf:transport": "node scripts/run-transport-performance.mjs",
+    "perf:fanout": "node scripts/run-livekit-fanout-performance.mjs",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@observertc/client-monitor-js": "^4.2.0",
+    "@vitejs/plugin-react": "^5.1.1",
+    "echarts": "^6.0.0",
+    "livekit-client": "^2.18.9",
+    "lucide-react": "^0.561.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "vite": "^8.0.11"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "jsdom": "^27.3.0",
+    "playwright-core": "^1.59.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.16"
+  }
+}

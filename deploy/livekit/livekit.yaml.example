@@ -1,0 +1,29 @@
+# LiveKit SFU config for Aliyun ECS lab deployment.
+# Copy this file to livekit.yaml on the cloud server and replace placeholders.
+
+port: 7880
+bind_addresses:
+  - "0.0.0.0"
+
+log_level: info
+
+rtc:
+  # TCP fallback for WebRTC. Open TCP 7881 in Aliyun security group.
+  tcp_port: 7881
+
+  # UDP mux: all RTC UDP traffic uses one UDP port.
+  # Open UDP 7882 in Aliyun security group.
+  # Do not set port_range_start / port_range_end when udp_port is used.
+  udp_port: 7882
+
+  # For cloud VMs, LiveKit can discover the public IP by STUN.
+  # If discovery is wrong, set this to false and uncomment node_ip below.
+  use_external_ip: true
+
+  # node_ip: "<YOUR_ALIYUN_PUBLIC_IP>"
+
+keys:
+  # Replace the secret with a long random string.
+  # The same key/secret will be used by this project's FastAPI backend.
+  devkey: "<CHANGE_ME_TO_A_LONG_RANDOM_SECRET>"
+
